@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mood History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>🧠 MindCare AI</h1>
+
+<hr>
+
+<a href="/">Home</a> |
+<a href="/tracker">Mood Tracker</a> |
+<a href="/chatbot">Chatbot</a> |
+<a href="/analytics">Analytics</a> |
+<a href="/history">History</a> |
+<a href="/about">About</a>
+
+<hr>
+
+<h2>📖 Mood History</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Mood</th>
+
+<th>Note</th>
+
+</tr>
+
+{% for mood in moods %}
+
+<tr>
+
+<td>{{ mood[0] }}</td>
+
+<td>{{ mood[1] }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

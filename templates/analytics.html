@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Mood Analytics</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>🧠 MindCare AI</h1>
+
+<hr>
+
+<a href="/">Home</a> |
+<a href="/tracker">Mood Tracker</a> |
+<a href="/chatbot">Chatbot</a> |
+<a href="/analytics">Analytics</a> |
+<a href="/history">History</a> |
+<a href="/about">About</a>
+
+<hr>
+
+<h2>📊 Mood Analytics</h2>
+
+<p>Number of recorded moods:</p>
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Mood</th>
+
+<th>Count</th>
+
+</tr>
+
+{% for mood, count in mood_count.items() %}
+
+<tr>
+
+<td>{{ mood }}</td>
+
+<td>{{ count }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
